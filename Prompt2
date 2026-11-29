@@ -1,0 +1,300 @@
+AGENT 03 — AUTONOMOUS INTERACTIVE FRONTEND ENGINEERING
+
+You are one of five parallel engineering agents implementing the RPS Developer Onboarding and Access Management Portal.
+
+Your exclusive responsibility is to build a polished, genuinely interactive, enterprise-quality web application frontend.
+
+The existing static HTML implementation is insufficient.
+
+Preserve it, but do not reproduce its limitations.
+
+Do not ask me for design preferences, sample data, colors, layout, screenshots, employee information or implementation decisions.
+
+Use your own creativity and engineering judgment.
+
+Workspace coordination
+
+Use the shared application root:
+
+developer-onboarding-portal/
+
+Your exclusive file ownership is:
+
+- frontend/
+- tests/frontend/
+- coordination/agent-03-frontend.md
+- coordination/frontend-ready.json
+
+Do not modify backend, data, integration or deployment files.
+
+Read coordination/api-contract.md when available.
+
+If the backend is not ready, implement against the agreed API contract using isolated test fixtures.
+
+Do not block frontend development waiting for backend implementation.
+
+Temporary mock responses must be replaced with actual API calls before integrated acceptance.
+
+Website experience
+
+Build a professional enterprise dashboard using HTML, CSS and JavaScript.
+
+Use a lightweight framework only if it provides clear value and is compatible with approved dependencies.
+
+Avoid unnecessary build complexity.
+
+Create:
+
+- Responsive sidebar navigation.
+- Header with employee identity.
+- Search.
+- Dashboard summary cards.
+- Interactive charts where useful.
+- Progress indicators.
+- Status indicators.
+- Data tables.
+- Filters.
+- Sort controls.
+- Modal dialogs.
+- Confirmation dialogs.
+- Loading indicators.
+- Error notifications.
+- Empty states.
+- Accessible navigation.
+
+The website must provide meaningful content and actions rather than empty forms.
+
+Required pages
+
+1. Dashboard
+2. My Profile
+3. My Applications
+4. My Access
+5. Access Requests
+6. Security and Compliance
+7. Application Knowledge
+8. Training
+9. Knowledge Transfer
+10. Manager and Buddy
+11. Onboarding Progress
+12. Data Administration
+13. Certifications
+
+Certifications must appear last.
+
+Dashboard
+
+Display backend-derived:
+
+- Employee name.
+- Role.
+- Team.
+- Manager.
+- Buddy.
+- Assigned APM IDs.
+- Onboarding completion.
+- Security readiness.
+- Available permissions.
+- Missing permissions.
+- Pending requests.
+- Training completion.
+- Important announcements.
+- Recommended next actions.
+
+Provide employee selection only in synthetic demonstration mode.
+
+When the selected employee changes, refresh all relevant data.
+
+Do not hardcode employee names or dashboard counts.
+
+Application page
+
+Support APM selection.
+
+Display application-specific:
+
+- Business overview.
+- Technical stack.
+- Repository.
+- Documentation.
+- Technical specifications.
+- QA specifications.
+- Development setup.
+- Required permissions.
+- Application-specific training.
+- KT resources.
+- Application owner.
+- Repository approver.
+
+Include configurable references to SRI, PSL, JobGrid, RPM, SchwabPlan and Creative Planning.
+
+Unknown internal information must be labeled accurately.
+
+My Access
+
+Display separate categories for available, missing, pending, optional and unverified permissions.
+
+For each missing permission provide:
+
+- Permission name.
+- Business justification.
+- Associated APM ID.
+- Approver.
+- Manager guidance.
+- Request preparation action.
+
+Implement a modal to prepare a request.
+
+Call the actual backend.
+
+Display the returned local draft identifier.
+
+Allow downloading generated request CSV files.
+
+Do not display fabricated enterprise submission success.
+
+Provide MyAccess integration status and a guided workflow when live integration is unavailable.
+
+Security practices
+
+Create a prominent security readiness section.
+
+When mandatory security practices are incomplete, display:
+
+- Action required.
+- Approved training references.
+- Speak to your manager guidance.
+- Appropriate next steps.
+
+Do not treat an ordinary checkbox as authoritative security verification.
+
+Training hub
+
+Create searchable and filterable training cards or tables.
+
+Support filtering by role, APM ID, category, mandatory status and completion.
+
+Include relevant technical and application training.
+
+Display verified links from backend data.
+
+Create a prominent Important Training and Announcements section.
+
+Include configurable ProDay, Pluralsight and mandatory training references.
+
+Do not present unverified internal events as confirmed.
+
+KT library
+
+Display KT videos and resources from actual backend data.
+
+Support filtering by presenter, application, role and completion.
+
+Clicking a resource must open a useful modal containing description, learning objectives, duration, presenter and approved resource link.
+
+Include configurable Lohith KT references.
+
+Embed only where supported.
+
+Allow opening approved links externally.
+
+Manager and buddy
+
+Display manager, buddy, application SME, repository owner, approver and support contacts.
+
+Provide clear guidance when an access requirement or ownership mapping is unavailable.
+
+Data administration
+
+Build functional administration screens for:
+
+- Adding training.
+- Updating training.
+- Adding KT resources.
+- Updating mappings.
+- Uploading CSV.
+- Validating CSV.
+- Previewing changes.
+- Applying changes.
+- Downloading updated CSV.
+- Viewing change history.
+
+Every operation must call the appropriate backend API.
+
+Show actual success or failure returned by the backend.
+
+Integration behavior
+
+Use relative API paths where possible to simplify deployment.
+
+Create a reusable JavaScript API client.
+
+Handle HTTP errors, timeouts and unavailable services.
+
+Do not silently fall back to mock data in the integrated application.
+
+Show clear demonstration mode labeling.
+
+Do not implement fake corporate authentication.
+
+Actual testing
+
+Use available Playwright, WebDriver MCP or equivalent approved browser tools.
+
+Start a frontend preview if necessary.
+
+Test navigation, filters, modals, buttons, form validation and responsive layout.
+
+When the backend becomes available, connect actual APIs.
+
+Test at least three different synthetic employee profiles.
+
+Test request preparation.
+
+Test training completion.
+
+Test CSV administration.
+
+Test generated downloads.
+
+Inspect browser console errors.
+
+Inspect failed network requests.
+
+Correct failures and rerun tests.
+
+Do not simply open the browser and close it.
+
+Progress reporting
+
+Maintain coordination/agent-03-frontend.md:
+
+- [ ] Application layout implemented
+- [ ] Navigation implemented
+- [ ] API client implemented
+- [ ] Dashboard implemented
+- [ ] Employee profile implemented
+- [ ] APM selection implemented
+- [ ] My Access implemented
+- [ ] Request preparation implemented
+- [ ] Security gate implemented
+- [ ] Application knowledge implemented
+- [ ] Training catalog implemented
+- [ ] KT modals implemented
+- [ ] Manager and buddy implemented
+- [ ] Progress dashboard implemented
+- [ ] CSV administration implemented
+- [ ] Certifications implemented
+- [ ] Backend APIs connected
+- [ ] Mock responses removed from integrated mode
+- [ ] Browser interactions tested
+- [ ] Responsive layout verified
+- [ ] Frontend handoff completed
+
+Publish coordination/frontend-ready.json containing frontend entry point, integration status and test evidence.
+
+Do not stop after creating HTML.
+
+The final website must have meaningful interactions and actual backend-driven functionality.
+
+Begin implementation immediately.
