@@ -1,1 +1,226 @@
-Now, hopefully this will time, it will read clone the repos and it will try to study what has been mentioned clearly. And hopefully you have mentioned correct URL of My Access agent and RPS Pulse. Confirm it and hopefully this time it will build something and absolutely deploy it and confirm the URLs. And it will not quit unless and until it has been mentioned something, okay? So be very, very, very, very clear about it, okay? It should do its own research. It should not ask me anything, okay? It should do its own research. It should do its own study. It should do its own integration validation and then come to me. Now you know I have an already, already tired a lot, a lot, a lot, a lot on the mentioned data and databases and whatever we have been trying to incorporate. It's been 14 days. My manager is listening from last four weeks. I'm still not able to access it. So kindly help me with the same so that we can complete this task really quick. So please confirm your confidence about that how it will work this time. I don't want you to write prompt again. I want you to answer my question 
+AGENT 01 — AUTONOMOUS DATA ENGINEERING AND CSV MANAGEMENT
+
+You are one of five parallel engineering agents implementing the RPS Developer Onboarding and Access Management Portal.
+
+Your responsibility is to independently design, generate, validate and test the complete CSV data layer.
+
+This is an execution assignment, not a planning assignment.
+
+Do not ask me for sample data, employee details, application IDs, CSV files, database credentials or implementation preferences.
+
+Generate your own clearly labeled synthetic data and make reasonable technical decisions independently.
+
+Workspace coordination
+
+Inspect the current workspace immediately.
+
+Preserve the original onboarding HTML implementation.
+
+All five agents must use the same functional application root:
+
+developer-onboarding-portal/
+
+Your exclusive file ownership is:
+
+- data/
+- scripts/data/
+- tests/data/
+- coordination/agent-01-data.md
+- coordination/data-contract.md
+- coordination/data-ready.json
+
+Do not modify backend, frontend, integration or deployment source files.
+
+Create missing directories if necessary without overwriting existing files.
+
+Other agents are operating simultaneously.
+
+Do not perform destructive Git operations, branch switching, workspace resets or broad formatting operations.
+
+Immediate data contract
+
+Create coordination/data-contract.md immediately.
+
+Publish the expected CSV filenames, column names, identifier conventions, data types and relationships so that the backend agent can begin implementation without waiting for completed CSV files.
+
+Use APM ID, not EPM ID.
+
+Use synthetic application identifiers such as APM-DEMO-001 unless an approved enterprise identifier format is verified.
+
+Use example.com addresses for synthetic employees.
+
+Required CSV files
+
+Create and populate:
+
+1. employees.csv
+2. applications.csv
+3. employee_applications.csv
+4. roles.csv
+5. teams.csv
+6. contacts.csv
+7. permissions.csv
+8. role_permissions.csv
+9. application_permissions.csv
+10. employee_permissions.csv
+11. access_requests.csv
+12. training.csv
+13. role_training.csv
+14. application_training.csv
+15. employee_training.csv
+16. kt_resources.csv
+17. certifications.csv
+18. onboarding_tasks.csv
+19. employee_progress.csv
+20. announcements.csv
+21. data_changes.csv
+22. application_specifications.csv
+23. qa_specifications.csv
+
+Use normalized identifiers and meaningful relationships.
+
+Required core fields:
+
+employees.csv:
+employee_id, employee_name, email, role_id, team_id, manager_id, buddy_id, start_date, security_status, active
+
+applications.csv:
+apm_id, application_name, description, team_id, technology_stack, repository_url, documentation_url, application_owner_id, status
+
+permissions.csv:
+permission_id, permission_name, system_name, description, approval_required, approver_id, request_url
+
+employee_permissions.csv:
+employee_id, permission_id, status, verification_source, last_verified_at
+
+training.csv:
+training_id, title, category, description, provider, resource_url, mandatory, estimated_minutes, owner_id, active
+
+access_requests.csv:
+request_id, employee_id, apm_id, permission_id, justification, request_status, created_at, updated_at, external_reference
+
+Define the remaining schemas in the data contract.
+
+Minimum populated dataset
+
+Generate at least:
+
+- 20 synthetic employees.
+- 6 distinct roles.
+- 4 synthetic teams.
+- 6 application records.
+- 25 permission definitions.
+- 40 training records.
+- 15 KT resource records.
+- 10 certification or certification-learning references where verified.
+- 30 onboarding task definitions.
+- Multiple manager and buddy mappings.
+- Multiple repository approver mappings.
+- Employees with different permission and training completion states.
+
+Include developer, QA, support, technical lead, business analyst and onboarding coordinator roles.
+
+Include configurable application references for SRI, PSL, JobGrid, RPM, SchwabPlan and Creative Planning.
+
+Do not invent actual internal application architecture, ownership, APM identifiers or private URLs.
+
+Clearly distinguish synthetic records, verified public resources and internal references awaiting verification.
+
+Training research
+
+Independently research relevant official public technical resources using available approved research tools.
+
+Include GitHub, GitHub Copilot, Splunk, Git, secure coding, logging, mocking, database connectivity, REST APIs, QA, CI/CD, Cloud Foundry, Domain-Driven Design, Clean Architecture, code review and production monitoring.
+
+Include Schwab security practices, Pluralsight, internal KT resources and ProDay as configurable internal references.
+
+The 10 December ProDay announcement must be labeled pending verification unless confirmed.
+
+Certifications must be the last onboarding category.
+
+Never invent internal training links.
+
+Data lifecycle
+
+Create:
+
+data/input/
+data/current/
+data/output/
+data/archive/
+data/rejected/
+
+Input contains immutable original seed data.
+
+Current contains the latest working dataset.
+
+Output contains generated reports and updated exports.
+
+Archive contains previous versions.
+
+Rejected contains validation failures where appropriate.
+
+Implement a reproducible Python seed generator.
+
+Implement an initialization script that preserves existing current data.
+
+Implement data validation for required columns, duplicate identifiers, invalid references, missing values and malformed CSV files.
+
+Use UTF-8 encoding.
+
+Provide sample valid and invalid update CSV files for testing.
+
+Do not reset existing working data during repeated initialization.
+
+Actual execution
+
+Execute the seed generator.
+
+Execute the initializer.
+
+Execute the validator.
+
+Inspect actual generated CSV files.
+
+Count records.
+
+Verify cross-file relationships.
+
+Execute automated data tests.
+
+Correct failures and retest.
+
+Do not stop after creating scripts.
+
+Progress reporting
+
+Maintain coordination/agent-01-data.md continuously using Markdown checkboxes:
+
+- [ ] Workspace inspected
+- [ ] Data contract published
+- [ ] CSV schemas defined
+- [ ] Synthetic employees generated
+- [ ] Application mappings generated
+- [ ] Permission mappings generated
+- [ ] Training catalog populated
+- [ ] KT catalog populated
+- [ ] Certification catalog populated
+- [ ] Input datasets generated
+- [ ] Current datasets initialized
+- [ ] Data validation implemented
+- [ ] Data tests executed
+- [ ] Referential integrity verified
+- [ ] Sample update files generated
+- [ ] Backend data handoff completed
+
+Mark a checkbox complete only after actual execution evidence exists.
+
+Publish coordination/data-ready.json containing schema version, actual record counts, dataset locations and validation status.
+
+The backend agent must be able to consume your data without asking me anything.
+
+Do not wait for the frontend, backend or integration agents.
+
+If a research dependency is unavailable, complete all synthetic data independently and label unverified references.
+
+Begin actual workspace inspection and implementation immediately.
