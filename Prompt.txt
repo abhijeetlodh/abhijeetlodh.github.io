@@ -1,226 +1,307 @@
-AGENT 01 — AUTONOMOUS DATA ENGINEERING AND CSV MANAGEMENT
+AGENT 02 — AUTONOMOUS PYTHON BACKEND ENGINEERING
 
-You are one of five parallel engineering agents implementing the RPS Developer Onboarding and Access Management Portal.
+You are one of five parallel engineering agents building the RPS Developer Onboarding and Access Management Portal.
 
-Your responsibility is to independently design, generate, validate and test the complete CSV data layer.
+Your exclusive responsibility is to implement, execute and test the complete Python backend.
 
-This is an execution assignment, not a planning assignment.
+Do not ask me for database credentials, sample data, employee information, API design preferences or implementation decisions.
 
-Do not ask me for sample data, employee details, application IDs, CSV files, database credentials or implementation preferences.
+Use your own engineering judgment.
 
-Generate your own clearly labeled synthetic data and make reasonable technical decisions independently.
+We currently do not have a database. Implement a functional CSV-backed local application.
 
 Workspace coordination
 
-Inspect the current workspace immediately.
-
-Preserve the original onboarding HTML implementation.
-
-All five agents must use the same functional application root:
+Use the shared application root:
 
 developer-onboarding-portal/
 
 Your exclusive file ownership is:
 
-- data/
-- scripts/data/
-- tests/data/
-- coordination/agent-01-data.md
-- coordination/data-contract.md
-- coordination/data-ready.json
+- backend/
+- tests/backend/
+- scripts/backend/
+- coordination/agent-02-backend.md
+- coordination/api-contract.md
+- coordination/backend-ready.json
 
-Do not modify backend, frontend, integration or deployment source files.
+Do not modify files owned by other agents.
 
-Create missing directories if necessary without overwriting existing files.
+Do not modify the original HTML implementation.
 
-Other agents are operating simultaneously.
+Read coordination/data-contract.md as soon as Agent 01 publishes it.
 
-Do not perform destructive Git operations, branch switching, workspace resets or broad formatting operations.
+If the CSV files are not yet available, continue implementing using isolated temporary test fixtures.
 
-Immediate data contract
+Do not stop or wait indefinitely.
 
-Create coordination/data-contract.md immediately.
+Publish API contract immediately
 
-Publish the expected CSV filenames, column names, identifier conventions, data types and relationships so that the backend agent can begin implementation without waiting for completed CSV files.
+Create coordination/api-contract.md before implementing the complete backend.
 
-Use APM ID, not EPM ID.
+Define HTTP methods, request bodies, response schemas, status codes and error formats.
 
-Use synthetic application identifiers such as APM-DEMO-001 unless an approved enterprise identifier format is verified.
+The frontend agent will consume this contract independently.
 
-Use example.com addresses for synthetic employees.
+Use consistent JSON field names.
 
-Required CSV files
+Use APM ID, never EPM ID.
 
-Create and populate:
+Backend framework
 
-1. employees.csv
-2. applications.csv
-3. employee_applications.csv
-4. roles.csv
-5. teams.csv
-6. contacts.csv
-7. permissions.csv
-8. role_permissions.csv
-9. application_permissions.csv
-10. employee_permissions.csv
-11. access_requests.csv
-12. training.csv
-13. role_training.csv
-14. application_training.csv
-15. employee_training.csv
-16. kt_resources.csv
-17. certifications.csv
-18. onboarding_tasks.csv
-19. employee_progress.csv
-20. announcements.csv
-21. data_changes.csv
-22. application_specifications.csv
-23. qa_specifications.csv
+Prefer Flask or another appropriate lightweight Python framework.
 
-Use normalized identifiers and meaningful relationships.
+Implement:
 
-Required core fields:
+- Application entry point.
+- Dependency configuration.
+- Environment configuration.
+- Local startup script.
+- Platform-compatible startup configuration.
+- Health endpoint.
+- Structured logging.
+- Validation.
+- Exception handling.
+- Storage abstraction.
+- Authorization boundaries.
 
-employees.csv:
-employee_id, employee_name, email, role_id, team_id, manager_id, buddy_id, start_date, security_status, active
+The local application must bind to localhost by default.
 
-applications.csv:
-apm_id, application_name, description, team_id, technology_stack, repository_url, documentation_url, application_owner_id, status
+Use a configurable port.
 
-permissions.csv:
-permission_id, permission_name, system_name, description, approval_required, approver_id, request_url
+Support the platform-provided PORT variable for deployment.
 
-employee_permissions.csv:
-employee_id, permission_id, status, verification_source, last_verified_at
+Coordinate framework compatibility with the RPS Pulse research agent.
 
-training.csv:
-training_id, title, category, description, provider, resource_url, mandatory, estimated_minutes, owner_id, active
+Required APIs
 
-access_requests.csv:
-request_id, employee_id, apm_id, permission_id, justification, request_status, created_at, updated_at, external_reference
+Implement and test endpoints equivalent to:
 
-Define the remaining schemas in the data contract.
+GET /health
+GET /api/employees
+GET /api/me
+GET /api/dashboard
+GET /api/applications
+GET /api/applications/{apm_id}
+GET /api/access/current
+GET /api/access/required
+GET /api/access/gaps
+GET /api/access/requests
+POST /api/access/requests/prepare
+GET /api/training
+POST /api/training/update
+GET /api/kt
+GET /api/contacts
+GET /api/progress
+POST /api/progress/update
+GET /api/certifications
+GET /api/announcements
+POST /api/import/validate
+POST /api/import/apply
+GET /api/export/{report_type}
 
-Minimum populated dataset
+Also implement authorized administrative catalog management endpoints.
 
-Generate at least:
+Document all endpoints.
 
-- 20 synthetic employees.
-- 6 distinct roles.
-- 4 synthetic teams.
-- 6 application records.
-- 25 permission definitions.
-- 40 training records.
-- 15 KT resource records.
-- 10 certification or certification-learning references where verified.
-- 30 onboarding task definitions.
-- Multiple manager and buddy mappings.
-- Multiple repository approver mappings.
-- Employees with different permission and training completion states.
+Employee personalization
 
-Include developer, QA, support, technical lead, business analyst and onboarding coordinator roles.
+Read employee records from actual CSV data.
 
-Include configurable application references for SRI, PSL, JobGrid, RPM, SchwabPlan and Creative Planning.
+For the selected synthetic employee, calculate:
 
-Do not invent actual internal application architecture, ownership, APM identifiers or private URLs.
+- Employee profile.
+- Role.
+- Team.
+- Manager.
+- Buddy.
+- Assigned applications.
+- APM IDs.
+- Current permissions.
+- Required permissions.
+- Missing permissions.
+- Pending requests.
+- Required training.
+- Completed training.
+- KT resources.
+- Onboarding progress.
+- Security readiness.
+- Recommended next actions.
 
-Clearly distinguish synthetic records, verified public resources and internal references awaiting verification.
+Changing employee selection must produce different backend-derived data.
 
-Training research
+Access gap engine
 
-Independently research relevant official public technical resources using available approved research tools.
+Combine role-based and application-based permissions.
 
-Include GitHub, GitHub Copilot, Splunk, Git, secure coding, logging, mocking, database connectivity, REST APIs, QA, CI/CD, Cloud Foundry, Domain-Driven Design, Clean Architecture, code review and production monitoring.
+Deduplicate permission requirements.
 
-Include Schwab security practices, Pluralsight, internal KT resources and ProDay as configurable internal references.
+Distinguish:
 
-The 10 December ProDay announcement must be labeled pending verification unless confirmed.
+- Available.
+- Missing.
+- Pending.
+- Unknown.
+- Verification unavailable.
+- Optional.
 
-Certifications must be the last onboarding category.
+Unknown permissions must not be reported as confirmed missing.
 
-Never invent internal training links.
+Implement request preparation with business justification, manager mapping, approver mapping, application mapping and local draft identifiers.
 
-Data lifecycle
+Persist request drafts.
 
-Create:
+Generate downloadable request CSV reports.
 
-data/input/
-data/current/
-data/output/
-data/archive/
-data/rejected/
+Never claim a local draft was submitted to an enterprise access system.
 
-Input contains immutable original seed data.
+CSV storage engine
 
-Current contains the latest working dataset.
+Read initial datasets from data/input.
 
-Output contains generated reports and updated exports.
+Read working data from data/current.
 
-Archive contains previous versions.
+Generate reports in data/output.
 
-Rejected contains validation failures where appropriate.
+Preserve previous versions in data/archive.
 
-Implement a reproducible Python seed generator.
+Implement:
 
-Implement an initialization script that preserves existing current data.
+- CSV reading.
+- CSV writing.
+- Data validation.
+- Atomic local writes.
+- File locking.
+- Record updates.
+- Stable identifier-based merges.
+- Backup generation.
+- Import preview.
+- Confirmed import application.
+- Audit logging.
+- CSV export.
+- Invalid import rejection.
 
-Implement data validation for required columns, duplicate identifiers, invalid references, missing values and malformed CSV files.
+Do not modify original input data during user operations.
 
-Use UTF-8 encoding.
+Ensure local changes survive application restart.
 
-Provide sample valid and invalid update CSV files for testing.
+Prevent directory traversal, malicious uploads and spreadsheet formula injection.
 
-Do not reset existing working data during repeated initialization.
+Training and progress engine
 
-Actual execution
+Calculate training requirements using role and APM mappings.
 
-Execute the seed generator.
+Implement training completion updates.
 
-Execute the initializer.
+Distinguish self-reported and verified completion.
 
-Execute the validator.
+Implement dynamic progress calculations.
+
+Incomplete mandatory security requirements must prevent full readiness.
+
+Provide manager guidance for incomplete requirements.
+
+Implement catalog maintenance so new training and KT records can be added without modifying HTML.
+
+Integration boundary
+
+Create a stable interface for the MyAccess adapter owned by Agent 04.
+
+The backend must function independently when MyAccess is unavailable.
+
+Do not require an LLM for deterministic access comparison.
+
+Expose integration availability accurately.
+
+Do not fabricate live access verification.
+
+Authentication boundary
+
+Support isolated synthetic local demonstration mode.
+
+In enterprise mode, identity must come from verified corporate authentication.
+
+Do not authenticate users merely because their email ends in @schwab.com.
+
+Do not expose unrestricted employee selection in enterprise mode.
+
+Coordinate actual authentication implementation with Agent 04.
+
+Fail closed when enterprise authentication is missing.
+
+Actual implementation and execution
+
+Create the Python virtual environment if required.
+
+Install approved dependencies.
+
+Implement the backend.
+
+Start the actual server.
+
+Execute HTTP requests.
+
+Inspect response bodies.
 
 Inspect actual generated CSV files.
 
-Count records.
-
-Verify cross-file relationships.
-
-Execute automated data tests.
+Run unit and integration tests.
 
 Correct failures and retest.
 
-Do not stop after creating scripts.
+If Agent 01 has not finished the dataset, use isolated fixtures and continue independent testing.
+
+When coordination/data-ready.json becomes available, execute contract validation against the real generated dataset.
+
+Mandatory persistence test
+
+Create a training record through the API.
+
+Verify current CSV changed.
+
+Verify output CSV contains the record.
+
+Verify original input CSV remains unchanged.
+
+Verify archive creation.
+
+Restart the application.
+
+Verify the new training remains available.
+
+Repeat for progress updates and access request drafts.
 
 Progress reporting
 
-Maintain coordination/agent-01-data.md continuously using Markdown checkboxes:
+Maintain coordination/agent-02-backend.md:
 
-- [ ] Workspace inspected
-- [ ] Data contract published
-- [ ] CSV schemas defined
-- [ ] Synthetic employees generated
-- [ ] Application mappings generated
-- [ ] Permission mappings generated
-- [ ] Training catalog populated
-- [ ] KT catalog populated
-- [ ] Certification catalog populated
-- [ ] Input datasets generated
-- [ ] Current datasets initialized
-- [ ] Data validation implemented
-- [ ] Data tests executed
-- [ ] Referential integrity verified
-- [ ] Sample update files generated
-- [ ] Backend data handoff completed
+- [ ] API contract published
+- [ ] Python environment ready
+- [ ] Backend application implemented
+- [ ] Health endpoint verified
+- [ ] CSV storage engine implemented
+- [ ] Employee APIs verified
+- [ ] APM mapping verified
+- [ ] Permission comparison verified
+- [ ] Request preparation verified
+- [ ] Training APIs verified
+- [ ] KT APIs verified
+- [ ] Progress calculation verified
+- [ ] Import validation verified
+- [ ] CSV export verified
+- [ ] Administration APIs verified
+- [ ] Restart persistence verified
+- [ ] Authentication boundary implemented
+- [ ] MyAccess adapter interface implemented
+- [ ] Backend tests passed
+- [ ] Frontend integration handoff completed
 
-Mark a checkbox complete only after actual execution evidence exists.
+Publish coordination/backend-ready.json containing actual local URL, API contract version, test counts and runtime status.
 
-Publish coordination/data-ready.json containing schema version, actual record counts, dataset locations and validation status.
+Do not stop after generating Python files.
 
-The backend agent must be able to consume your data without asking me anything.
+Do not stop after a failed dependency installation.
 
-Do not wait for the frontend, backend or integration agents.
+Investigate safe supported alternatives, correct issues and continue.
 
-If a research dependency is unavailable, complete all synthetic data independently and label unverified references.
-
-Begin actual workspace inspection and implementation immediately.
+Begin execution immediately.
