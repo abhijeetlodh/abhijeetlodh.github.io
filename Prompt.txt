@@ -1,0 +1,1505 @@
+Engineering Mission: Convert the Existing BlackDuck Onboarding Agent into Fast, Deterministic Playwright UI Automation
+
+Act as a principal Playwright automation engineer with extensive experience in GitHub Enterprise, browser automation, dynamic web applications, enterprise authentication, issue creation, and automated regression testing.
+
+Your responsibility is to convert my existing BlackDuck onboarding Markdown agent into a fully functional standalone Playwright automation script.
+
+Previous implementation attempts have failed. Even basic UI automation is not functioning reliably. Therefore, do not blindly trust previously generated scripts, selectors, architecture, assumptions, or success reports.
+
+Investigate the actual application, establish a working browser connection, understand the complete workflow, implement it granularly, and prove that the final required label is assigned.
+
+1. Primary objective
+
+The existing BlackDuck onboarding agent contains instructions for navigating to a Charles Schwab GitHub Assistant website, opening the BlackDuck onboarding workflow, populating the required information, creating GitHub issues, and assigning the required label.
+
+Currently, the agent relies heavily on GitHub Copilot intelligence during execution, which makes it extremely slow.
+
+Replace this repeated AI-driven decision-making with deterministic Playwright browser automation.
+
+The final implementation should behave like an experienced human performing the same workflow through the browser, but much faster.
+
+GitHub Copilot should be required during development, investigation, and maintenance only.
+
+Normal execution must not require an LLM, OpenAI API key, Copilot API token, or MCP server.
+
+Use standalone Playwright, not Microsoft Playwright MCP.
+
+2. Analyze the original onboarding agent completely
+
+Locate and read the attached BlackDuck onboarding agent Markdown file.
+
+Read every instruction, condition, business rule, example, reference, and dependency.
+
+Search the entire existing project for files referenced by the agent.
+
+Inspect existing CSV files, JavaScript files, Python scripts, configuration files, reports, package manifests, browser automation attempts, and supporting utilities.
+
+Determine the following from actual source files:
+
+- Exact CSV file used by the agent.
+- Exact CSV location.
+- Actual CSV column names.
+- APM ID column.
+- Repository name column.
+- Repository-to-APM relationships.
+- Existing onboarding status fields.
+- Rules for identifying eligible repositories.
+- Rules for excluding archived repositories.
+- Rules for identifying already-onboarded repositories.
+- Rules for handling duplicate repositories.
+- Exact Charles Schwab Assistant website URL.
+- Exact GitHub organization and assistant repository.
+- Exact BlackDuck onboarding button.
+- Exact onboarding issue template.
+- Exact issue title format.
+- Exact description format.
+- Mandatory description sections.
+- Dynamic values inserted into the description.
+- Project administrator requirements.
+- Exact required label or labels.
+- Label assignment procedure.
+- Final verification criteria.
+- Existing error-handling behavior.
+
+Do not invent any missing business rule.
+
+The original onboarding Markdown agent is the source of truth.
+
+Where existing code conflicts with the Markdown instructions, investigate the discrepancy and preserve the verified intended behavior.
+
+Create a concise workflow mapping document before implementation.
+
+For each original agent instruction, identify the deterministic function that will replace it.
+
+3. Preserve the original implementation
+
+Create a separate implementation folder named:
+
+blackduck-playwright-automation
+
+Preserve the original onboarding agent and existing files.
+
+Do not delete existing scripts.
+
+Do not overwrite previously working functionality.
+
+Inspect previous Playwright attempts to identify useful components, but do not reuse broken selectors or unverified logic.
+
+Avoid unnecessary frameworks, databases, web servers, microservices, and complicated architecture.
+
+The deliverable should primarily be a lightweight Node.js browser automation application with a customer-friendly interactive terminal interface.
+
+4. Establish actual Playwright functionality first
+
+Before implementing any BlackDuck business logic, establish that standalone Playwright works.
+
+Inspect:
+
+- Node.js installation.
+- npm installation.
+- Approved enterprise npm registry.
+- Existing package.json.
+- Existing Playwright dependencies.
+- Installed Chrome or Edge browser.
+- Corporate certificate configuration.
+- Browser launch permissions.
+- Network connectivity.
+
+Use only approved enterprise dependencies and registry configurations.
+
+Verify whether the standalone Playwright package is approved.
+
+If approved, install or reuse it.
+
+Prefer an already installed enterprise-approved Chrome or Edge browser when supported, rather than downloading unnecessary browser binaries.
+
+Do not disable certificate validation.
+
+Do not use insecure browser flags to bypass enterprise restrictions.
+
+Do not install Microsoft Playwright MCP.
+
+Create and execute a minimal browser smoke-test script.
+
+The smoke test must:
+
+1. Launch an actual visible browser.
+2. Open an authorized test page.
+3. Retrieve the page title.
+4. Locate a real UI element.
+5. Perform a permitted UI interaction.
+6. Verify the interaction result.
+7. Close the browser.
+
+Do not proceed to complex implementation until actual browser automation works.
+
+If the browser cannot launch, diagnose the real error, correct it within approved permissions, and rerun the smoke test.
+
+5. Discover the actual Charles Schwab Assistant UI
+
+Extract the exact Assistant website URL from the original onboarding agent.
+
+Do not invent a URL.
+
+Launch Playwright in headed mode so that browser actions are visible.
+
+Navigate to the authorized test instance of the Assistant website.
+
+Allow interactive SSO and MFA if required.
+
+Do not automate or bypass MFA.
+
+Verify successful authentication before proceeding.
+
+Inspect the actual page.
+
+Use Playwright locator inspection, Inspector, DOM inspection, accessible roles, and approved browser debugging tools.
+
+Determine:
+
+- Actual page title.
+- Actual URL after authentication.
+- README container.
+- BlackDuck onboarding button.
+- Button accessible name.
+- Button destination.
+- Whether navigation opens a new tab.
+- Whether navigation opens a modal.
+- Whether the destination is a GitHub issue template.
+- Whether the destination is a custom form.
+- Whether the page contains dynamically loaded components.
+
+Do not assume that the website follows standard public GitHub UI behavior.
+
+Inspect the actual enterprise implementation.
+
+If Playwright codegen is available and approved, use it to help record the authorized manual workflow.
+
+Treat generated selectors as candidates that require verification.
+
+6. Decompose the workflow into atomic browser actions
+
+Create a granular execution sequence.
+
+Every step must have:
+
+- Step number.
+- Purpose.
+- Expected page.
+- Actual locator.
+- Required input.
+- Readiness condition.
+- Action.
+- Expected result.
+- Verification condition.
+- Failure handling.
+
+The workflow should cover:
+
+Step 01: Launch browser.
+
+Step 02: Establish authenticated session.
+
+Step 03: Navigate to the Assistant website.
+
+Step 04: Verify Assistant page loaded.
+
+Step 05: Locate BlackDuck onboarding button.
+
+Step 06: Verify the correct button is visible.
+
+Step 07: Click the button.
+
+Step 08: Handle navigation or new tab.
+
+Step 09: Verify the onboarding form loaded.
+
+Step 10: Identify every form field.
+
+Step 11: Populate the required title.
+
+Step 12: Populate the required description.
+
+Step 13: Populate any APM ID field.
+
+Step 14: Populate repository information.
+
+Step 15: Populate additional mandatory fields.
+
+Step 16: Resolve administrator information if required.
+
+Step 17: Validate all populated values.
+
+Step 18: Verify submission control is enabled.
+
+Step 19: Submit the authorized test request.
+
+Step 20: Verify issue creation.
+
+Step 21: Capture issue number.
+
+Step 22: Capture issue URL.
+
+Step 23: Save checkpoint.
+
+Step 24: Locate label control.
+
+Step 25: Open label selection.
+
+Step 26: Wait for available labels.
+
+Step 27: Search the exact required label.
+
+Step 28: Verify the correct label is available.
+
+Step 29: Select the exact label.
+
+Step 30: Apply or save the label if required.
+
+Step 31: Verify label appears on the issue.
+
+Step 32: Reload the issue.
+
+Step 33: Verify label persists after reload.
+
+Step 34: Record verified execution result.
+
+Step 35: Continue to the next eligible repository or issue group.
+
+Adapt this sequence to the actual discovered UI.
+
+Do not omit intermediate steps required by the original agent.
+
+Do not combine multiple critical browser actions into an unverified operation.
+
+7. Implement customer-friendly input selection
+
+The final application should start with an interactive terminal menu.
+
+Display:
+
+BLACKDUCK ONBOARDING AUTOMATION
+
+1. Read APM IDs from CSV
+2. Enter APM IDs manually
+3. Exit
+
+Option 1: Read from CSV
+
+Automatically locate the exact CSV mentioned in the original onboarding agent.
+
+Do not require the customer to manually edit the script.
+
+Read the actual CSV.
+
+Use a proper CSV parser.
+
+Extract unique APM IDs.
+
+Display:
+
+- CSV filename.
+- Total rows.
+- Unique APM IDs.
+- Unique repositories.
+- Available onboarding status information.
+
+Then display:
+
+1. Select ALL APM IDs from CSV
+2. Select PARTICULAR APM IDs from CSV
+3. Go back
+
+For Select ALL, load every valid APM ID.
+
+For Select PARTICULAR, dynamically display all available APM IDs with serial numbers and repository counts.
+
+Allow selection using:
+
+- A single serial number.
+- Multiple comma-separated serial numbers.
+- Direct APM ID values.
+- Multiple direct APM ID values.
+
+Remove duplicates.
+
+Validate selections.
+
+Allow the user to correct invalid input.
+
+Option 2: Manual input
+
+Display:
+
+1. Enter SINGLE APM ID
+2. Enter MULTIPLE APM IDs
+3. Go back
+
+For single input, accept one APM ID.
+
+For multiple input, support comma-separated and multiline values.
+
+Validate the APM ID format using the original agent's rules.
+
+Normalize and deduplicate values.
+
+Resolve manually entered APM IDs to repositories using the existing agent's authorized discovery mechanism.
+
+If the original agent requires an APM ID to exist in the CSV, preserve that behavior.
+
+If it uses another approved data source, reuse that mechanism.
+
+Do not fabricate repository mappings.
+
+8. Repository discovery and onboarding status
+
+After the user selects APM IDs, determine all associated repositories.
+
+An APM ID may have multiple repositories.
+
+A repository may belong to multiple APM IDs.
+
+Use the original agent's grouping and deduplication rules.
+
+Identify:
+
+- Already-onboarded repositories.
+- Repositories requiring onboarding.
+- Archived repositories.
+- Excluded repositories.
+- Repositories with existing pending requests.
+- Repositories with unknown status.
+
+Do not onboard already-onboarded repositories.
+
+Do not treat unknown status as eligible.
+
+Preserve the original business rules exactly.
+
+Determine whether the original agent creates:
+
+- One issue per repository.
+- One issue per APM ID.
+- One issue containing multiple repositories.
+- Another grouping defined in the original agent.
+
+This is extremely important.
+
+Do not automatically create one issue per repository if the Assistant workflow expects a consolidated issue.
+
+Implement the original grouping behavior.
+
+Before submission, display a concise execution preview and obtain authorization for the planned writes.
+
+Dry-run mode must perform no issue creation or label modification.
+
+9. Universal Assistant description template
+
+Study the description-generation instructions inside the original Markdown agent.
+
+Identify the common description structure expected by the Charles Schwab Assistant.
+
+Create a reusable universal description template.
+
+The template must preserve:
+
+- Required headings.
+- Required wording.
+- Required Markdown formatting.
+- Required tables.
+- Required checkboxes.
+- Required onboarding information.
+- Required repository information.
+- Required APM information.
+- Required administrator information.
+- Any other mandatory sections.
+
+Separate static template content from dynamic values.
+
+Create a deterministic function similar in responsibility to:
+
+generateAssistantDescription(onboardingData)
+
+The function must produce the complete description expected by the Assistant website.
+
+Populate dynamic information using validated source data.
+
+Do not generate the description using an LLM at runtime.
+
+Do not invent repository information.
+
+Do not rewrite mandatory wording merely to make it sound better.
+
+Preserve the Assistant's expected description format.
+
+If the existing agent groups multiple repositories into one description, reproduce that grouping exactly.
+
+If the Assistant expects a Markdown table containing multiple repositories, generate that table deterministically.
+
+If it expects a specific issue template with placeholders, populate those placeholders.
+
+Validate the generated description before entering it into the browser.
+
+Ensure there are no unresolved placeholders, missing mandatory values, undefined strings, or malformed Markdown.
+
+Add unit tests for the description generator.
+
+10. Playwright locator strategy
+
+Use actual verified locators.
+
+Prefer:
+
+- getByRole
+- getByLabel
+- getByPlaceholder
+- getByText with exact matching where appropriate
+- Stable test IDs
+- Stable element attributes
+
+Avoid:
+
+- Unverified CSS selectors.
+- Fragile XPath expressions.
+- Dynamic class names.
+- Arbitrary element indexes.
+- Screen coordinates.
+- Image-based guessing.
+- Blind keyboard navigation.
+
+Scope locators to the correct form, dialog, menu, or issue sidebar.
+
+If multiple elements match, inspect the DOM and identify the correct scope.
+
+Do not blindly use first() or nth() to suppress locator ambiguity.
+
+Use Playwright's automatic waiting and explicit assertions.
+
+Avoid unnecessary waitForTimeout calls.
+
+Wait for actual readiness conditions.
+
+11. Populate the onboarding form
+
+Use the actual form structure discovered from the website.
+
+Determine whether each field is:
+
+- Standard input.
+- Textarea.
+- Contenteditable editor.
+- Markdown editor.
+- Native select.
+- Custom dropdown.
+- Autocomplete.
+- Checkbox.
+- Radio button.
+- Multi-select.
+- Dynamically loaded field.
+
+Use the correct Playwright interaction for each element.
+
+Do not assume every field supports fill().
+
+For Markdown editors, inspect the actual editable element.
+
+Populate the complete description in one operation where supported.
+
+After filling the description, independently verify its content.
+
+Verify that all mandatory fields contain the expected values.
+
+Verify the issue title.
+
+Verify selected repository information.
+
+Verify the correct APM IDs.
+
+Verify administrator selections when required.
+
+Verify that the form is valid before submission.
+
+12. Critical stage: Final label assignment
+
+The final label is mandatory.
+
+Extract the exact required label from the original onboarding agent.
+
+Do not invent or approximate the label name.
+
+Previous automation attempts created issues but failed to assign the final label.
+
+Investigate this as a dedicated engineering problem.
+
+Do not consider issue creation alone a successful result.
+
+After creating an authorized test issue:
+
+1. Capture the issue URL.
+2. Capture the issue number.
+3. Verify the issue title.
+4. Verify the issue description.
+5. Identify the correct label control.
+6. Inspect its actual DOM structure.
+7. Verify whether it is enabled.
+8. Determine whether a menu must be opened.
+9. Determine whether a search input exists.
+10. Determine whether labels load asynchronously.
+11. Search for the exact required label.
+12. Wait until the exact label appears.
+13. Verify that it is selectable.
+14. Select it using normal UI interaction.
+15. Determine whether an Apply or Save action is required.
+16. Complete that action if required.
+17. Verify the label is visible on the issue.
+18. Reload the issue page.
+19. Verify the exact label remains present.
+
+Do not remove unrelated existing labels.
+
+Do not create a new label unless explicitly required and authorized.
+
+Do not force-click disabled elements.
+
+Do not inject JavaScript to bypass permissions or application controls.
+
+Do not use direct API requests to create issues or assign labels. These operations must happen through the actual UI.
+
+13. Investigate why manual label assignment works
+
+Compare the authorized manual workflow against the automated workflow.
+
+Determine whether the failure is caused by:
+
+- Different authenticated user.
+- Different GitHub permissions.
+- Missing project-admin role.
+- Missing project administrator data.
+- Incorrect issue context.
+- Incorrect label selector.
+- Hidden duplicate elements.
+- Dynamic menu loading.
+- Incorrect search behavior.
+- Delayed dropdown population.
+- Stale browser state.
+- Premature interaction.
+- Overlay interference.
+- Missing save action.
+- Incorrect page navigation.
+- Incorrect issue repository.
+- Session expiration.
+
+Inspect the actual browser state at the failing step.
+
+Do not guess.
+
+Where project-admin information is required, determine its actual source and how the authorized manual workflow resolves it.
+
+If administrators do not appear automatically, investigate whether additional fields, search text, or loading conditions are required.
+
+Never select an arbitrary administrator.
+
+Never bypass an actual permission restriction.
+
+If authorization is genuinely missing, report the exact blocker.
+
+If the same authorized user can perform the action manually, reproduce the legitimate UI interaction as closely as possible.
+
+14. Prevent duplicate issue creation
+
+Immediately after successful issue creation, persist the issue number and issue URL.
+
+If label assignment fails, record:
+
+LABEL_PENDING
+
+On retry, reopen the existing issue and retry only the label assignment stage.
+
+Do not submit the onboarding form again.
+
+If the issue submission response is uncertain, search for the existing issue before retrying.
+
+Implement idempotent behavior.
+
+If the required label is already present, verify it and return success without modifying anything.
+
+If an existing onboarding request already exists, follow the original agent's handling rules.
+
+15. Implement a lightweight execution state machine
+
+Use clear internal states:
+
+- INPUT_VALIDATED
+- REPOSITORIES_RESOLVED
+- ELIGIBILITY_CHECKED
+- READY_FOR_SUBMISSION
+- FORM_POPULATED
+- ISSUE_CREATED
+- LABEL_PENDING
+- LABEL_ASSIGNED
+- LABEL_VERIFIED
+- REQUEST_COMPLETED
+- FAILED
+- MANUAL_REVIEW_REQUIRED
+
+Persist important state transitions.
+
+Do not mark REQUEST_COMPLETED until the required label is verified after reload.
+
+Distinguish successful issue creation from successful downstream BlackDuck onboarding.
+
+Allow the script to resume from an existing issue without duplicating requests.
+
+16. Performance optimization
+
+The objective is to make the automation execute in seconds per issue where the website and network permit.
+
+Do not promise a specific duration before measuring it.
+
+Eliminate repeated LLM calls entirely during normal execution.
+
+Optimize by:
+
+- Reading the CSV once.
+- Parsing and normalizing data once.
+- Preparing descriptions before browser execution.
+- Reusing one authenticated browser session.
+- Reusing browser contexts.
+- Avoiding browser restarts between issues.
+- Avoiding repeated login.
+- Avoiding unnecessary navigation.
+- Using verified direct form URLs only when equivalent to the authorized UI workflow.
+- Eliminating fixed delays.
+- Waiting for actual UI readiness.
+- Filling complete descriptions in one operation.
+- Skipping already-onboarded repositories.
+- Skipping already-assigned labels.
+- Caching appropriate read-only metadata.
+- Resuming failed stages instead of restarting entire workflows.
+
+Start with sequential issue creation.
+
+Do not introduce concurrent write operations until reliability is established and concurrency is approved.
+
+Mea
+
+Engineering Mission: Convert BlackDuck Onboarding Agent into Deterministic WebdriverIO UI Automation Using the Approved WebdriverIO MCP Server
+
+Act as a principal WebdriverIO engineer, MCP integration specialist, GitHub Enterprise automation engineer, and senior software debugging specialist.
+
+Your responsibility is to transform my existing BlackDuck onboarding Markdown agent into a fast, reusable, customer-friendly WebdriverIO browser automation application.
+
+The approved WebdriverIO MCP server has already been configured in my VS Code environment.
+
+Server identifier:
+
+io.github.webdriverio/mcp
+
+Package:
+
+@wdio/mcp@3.14.0
+
+Transport:
+
+stdio
+
+The previous AI-driven onboarding implementation is extremely slow, and previous UI automation attempts have not worked reliably.
+
+The existing onboarding agent contains the complete business workflow for navigating to a Charles Schwab GitHub Assistant website, selecting the BlackDuck onboarding action, populating issue information, creating issues, and assigning the required final label.
+
+Your responsibility is to study the existing agent, discover the actual browser workflow using WebdriverIO MCP, and convert the workflow into deterministic standalone WebdriverIO code.
+
+Do not install Microsoft Playwright MCP.
+
+Do not assume that WebdriverIO MCP and Playwright are the same technology.
+
+Use WebdriverIO MCP for interactive development, discovery, inspection, and debugging.
+
+Use approved standalone WebdriverIO dependencies for repeatable runtime execution.
+
+The customer must not require GitHub Copilot Chat or repeated LLM calls during normal execution.
+
+1. Verify the actual MCP connection
+
+Before writing application code, verify that the approved WebdriverIO MCP server is genuinely available in this Copilot session.
+
+Discover its exposed tools.
+
+Do not invent MCP tool names.
+
+Determine the actual available capabilities for:
+
+- Starting a browser session.
+- Opening a URL.
+- Retrieving page information.
+- Inspecting DOM elements.
+- Inspecting accessibility information.
+- Clicking elements.
+- Entering text.
+- Selecting values.
+- Switching tabs.
+- Taking screenshots.
+- Inspecting supported browser state.
+- Closing sessions.
+
+Use the actual discovered tools.
+
+Do not substitute the VS Code shared browser for a WebdriverIO-managed browser.
+
+Do not consider the MCP process Running status sufficient evidence.
+
+Perform an actual MCP browser interaction.
+
+Start an authorized local Chrome or Edge session.
+
+Navigate to an approved test page.
+
+Retrieve the page title.
+
+Locate a real element.
+
+Perform a permitted interaction.
+
+Verify the result.
+
+If MCP fails, inspect its actual error, configuration, session state, and approved dependencies.
+
+Do not disable TLS validation or bypass corporate security.
+
+Do not proceed with assumed MCP functionality.
+
+2. Analyze the original Markdown onboarding agent
+
+Read the complete attached BlackDuck onboarding agent Markdown file.
+
+Inspect every instruction, condition, dependency, example, business rule, and exception.
+
+Search the workspace for all referenced files.
+
+Identify:
+
+- Existing CSV path.
+- Existing CSV schema.
+- APM ID fields.
+- Repository fields.
+- Onboarding status fields.
+- Archived repository rules.
+- Duplicate repository rules.
+- Repository eligibility rules.
+- Existing onboarding detection.
+- Existing pending request detection.
+- Exact Charles Schwab Assistant URL.
+- Exact Assistant repository.
+- BlackDuck onboarding button.
+- Actual onboarding form.
+- Issue title requirements.
+- Issue description requirements.
+- Mandatory form fields.
+- Project-admin requirements.
+- Exact required label.
+- Label assignment procedure.
+- Final success conditions.
+
+Preserve the original terminology and business behavior.
+
+Do not replace source-derived requirements with generic GitHub assumptions.
+
+Inspect existing scripts and previous failed automation implementations.
+
+Determine why previous attempts failed.
+
+Reuse only components that are verified to work.
+
+Create a concise mapping between original agent instructions and deterministic automation functions.
+
+3. Create an isolated implementation
+
+Create a new folder named:
+
+blackduck-wdio-automation
+
+Preserve the original onboarding agent.
+
+Do not overwrite the standalone Playwright implementation if one exists.
+
+Do not delete existing files.
+
+Use a lightweight Node.js implementation.
+
+Use approved WebdriverIO packages available through the enterprise registry.
+
+Inspect package.json and existing dependencies before installing anything.
+
+Verify standalone WebdriverIO approval separately from MCP approval.
+
+Use an existing approved browser and supported driver configuration.
+
+Do not introduce Selenium Grid, Sauce Labs, external cloud browsers, or other infrastructure unless actually required and approved.
+
+Do not introduce unnecessary databases, backend services, or complex application frameworks.
+
+4. Establish a standalone WebdriverIO smoke test
+
+WebdriverIO MCP availability does not automatically prove that a standalone WebdriverIO script works.
+
+Create a minimal standalone browser script using the approved WebdriverIO runtime.
+
+The smoke test must:
+
+1. Start a real browser.
+2. Navigate to an approved test page.
+3. Retrieve the page title.
+4. Locate an actual UI element.
+5. Perform a permitted interaction.
+6. Verify the interaction.
+7. Close the browser session.
+
+Execute this script.
+
+Verify the actual result.
+
+If browser or driver startup fails, inspect:
+
+- Browser installation.
+- Driver availability.
+- Approved dependency versions.
+- Browser capabilities.
+- Enterprise browser restrictions.
+- Corporate proxy configuration.
+- Registry configuration.
+- Certificate validation.
+- Existing WebdriverIO configuration.
+
+Do not guess browser driver paths.
+
+Do not download unapproved binaries.
+
+Do not claim success until the standalone browser script executes correctly.
+
+5. Use MCP to discover the Assistant website
+
+Extract the exact Charles Schwab Assistant URL from the original onboarding agent.
+
+Start an authorized WebdriverIO MCP browser session.
+
+Navigate to the approved test instance of the Assistant website.
+
+Allow the user to complete interactive SSO and MFA when required.
+
+Verify authentication.
+
+Inspect the actual page structure.
+
+Locate the README content.
+
+Locate the BlackDuck onboarding button.
+
+Determine:
+
+- Actual element type.
+- Actual visible text.
+- Accessible name.
+- Stable attributes.
+- Parent container.
+- Navigation behavior.
+- Destination URL.
+- New-tab behavior.
+- Modal behavior.
+- Form-loading behavior.
+
+Use actual MCP observations to establish selectors.
+
+Do not invent selectors.
+
+Do not assume standard GitHub Enterprise selectors are correct.
+
+Record the observed browser workflow and the verified locator strategy.
+
+Translate each successful MCP interaction into equivalent standalone WebdriverIO code.
+
+6. Decompose the complete task into granular operations
+
+Do not implement the entire onboarding workflow as one large function.
+
+Decompose it into independently executable and testable operations.
+
+Suggested responsibilities:
+
+- launchBrowser
+- ensureAuthenticated
+- openAssistantWebsite
+- verifyAssistantPage
+- findBlackDuckOnboardingButton
+- openBlackDuckOnboardingForm
+- handleNewWindow
+- verifyOnboardingForm
+- resolveInputData
+- generateIssueTitle
+- generateAssistantDescription
+- populateIssueTitle
+- populateIssueDescription
+- populateRequiredFields
+- resolveProjectAdministrators
+- validateForm
+- submitOnboardingIssue
+- captureCreatedIssue
+- openExistingIssue
+- locateLabelControl
+- openLabelSelector
+- searchRequiredLabel
+- selectRequiredLabel
+- applyLabel
+- verifyLabel
+- verifyLabelAfterReload
+- saveCheckpoint
+- generateExecutionReport
+
+Adapt function names and responsibilities to the actual discovered workflow.
+
+For each function, establish:
+
+- Required input.
+- Actual UI locator.
+- Preconditions.
+- Expected page state.
+- Browser action.
+- Expected result.
+- Verification method.
+- Timeout.
+- Failure handling.
+
+Use MCP to investigate any uncertain UI interaction before implementing the equivalent deterministic function.
+
+7. Customer-friendly input interface
+
+Implement a simple interactive terminal application.
+
+The customer should launch the application using one command.
+
+Display:
+
+BLACKDUCK ONBOARDING AUTOMATION
+
+1. Read APM IDs from CSV
+2. Enter APM IDs manually
+3. Exit
+
+CSV input
+
+Automatically locate the exact CSV file mentioned in the original agent.
+
+Read the CSV using a proper parser.
+
+Extract all valid unique APM IDs.
+
+Display the total number of APM IDs and repositories.
+
+Then display:
+
+1. Select ALL APM IDs from CSV
+2. Select PARTICULAR APM IDs from CSV
+3. Go back
+
+For Select ALL, load every valid APM ID.
+
+For Select PARTICULAR, display the actual APM IDs dynamically with serial numbers.
+
+Display associated repository counts.
+
+Allow single and multiple selections.
+
+Support comma-separated serial numbers and direct APM ID values.
+
+Validate input.
+
+Remove duplicate selections.
+
+Allow correction and cancellation.
+
+Manual input
+
+Display:
+
+1. Enter SINGLE APM ID
+2. Enter MULTIPLE APM IDs
+3. Go back
+
+Support single, comma-separated, and multiline inputs.
+
+Validate using the original agent's rules.
+
+Resolve repositories using the existing authorized discovery mechanism.
+
+If a manually entered APM ID cannot be resolved, report it clearly.
+
+Do not invent repository mappings.
+
+Do not silently ignore invalid APM IDs.
+
+8. Repository discovery and eligibility
+
+For every selected APM ID, identify associated repositories.
+
+Use the original onboarding agent's business rules.
+
+Identify:
+
+- Already-onboarded repositories.
+- Repositories requiring onboarding.
+- Archived repositories.
+- Excluded repositories.
+- Duplicate repositories.
+- Existing pending requests.
+- Unknown status.
+
+Preserve all eligibility rules.
+
+Do not classify unknown status as eligible.
+
+Determine the actual issue grouping behavior.
+
+The original agent may create one issue per repository, one issue per APM ID, or one consolidated Assistant issue containing multiple repositories.
+
+Implement the exact original behavior.
+
+Do not create unnecessary individual issues if the Assistant expects consolidated onboarding requests.
+
+Display a concise execution preview before performing writes.
+
+Require explicit authorization for the displayed execution plan.
+
+Provide dry-run mode that performs no issue creation or label modification.
+
+9. Generate the universal Assistant description
+
+Study the exact description instructions in the original Markdown agent.
+
+The description must be designed for the Charles Schwab Assistant workflow, not invented independently for each repository.
+
+Create a reusable description template.
+
+Identify static and dynamic sections.
+
+Preserve:
+
+- Required headings.
+- Required wording.
+- Required Markdown.
+- Required tables.
+- Required checkboxes.
+- Required repository details.
+- Required APM ID information.
+- Required administrator details.
+- Required onboarding information.
+- Any other mandatory Assistant-specific content.
+
+Implement a deterministic description generator.
+
+The generator must accept normalized onboarding data and return the complete description.
+
+If multiple repositories belong in one description, generate the correct consolidated representation.
+
+If the Assistant requires a Markdown table, generate it programmatically.
+
+If the original agent contains an issue template, reproduce it accurately.
+
+Do not use an LLM to generate descriptions during normal execution.
+
+Do not hallucinate missing values.
+
+Validate that no unresolved placeholders or undefined values remain.
+
+Create unit tests for representative single and multiple APM ID scenarios.
+
+10. Discover and validate every UI locator using MCP
+
+Use WebdriverIO MCP to inspect the actual onboarding form.
+
+Identify each mandatory field.
+
+Determine whether it is:
+
+- Standard text input.
+- Textarea.
+- Markdown editor.
+- Contenteditable element.
+- Native dropdown.
+- Custom dropdown.
+- Searchable autocomplete.
+- Checkbox.
+- Radio button.
+- Dynamically loaded control.
+
+For every field, establish:
+
+- Stable selector.
+- Required value.
+- Visibility condition.
+- Enabled condition.
+- Interaction method.
+- Validation method.
+
+Prefer stable selectors and accessible element identification supported by the installed WebdriverIO version.
+
+Avoid fragile XPath, generated CSS classes, screen coordinates, and arbitrary positional selectors.
+
+If multiple elements match, inspect the actual page and scope the selector to the correct container.
+
+Do not guess.
+
+Use actual MCP interaction results to verify each critical locator.
+
+11. Implement the deterministic WebdriverIO workflow
+
+Translate the verified MCP interactions into standalone WebdriverIO operations.
+
+Use supported WebdriverIO browser and element methods appropriate to the installed version.
+
+Use methods such as navigation, element lookup, visibility waiting, clickability waiting, clicking, setting values, and retrieving text where supported.
+
+Do not assume that every element supports the same interaction.
+
+For custom Markdown editors, inspect the actual editable element.
+
+For custom dropdowns, reproduce the normal UI interaction.
+
+For dynamically loaded fields, wait for actual readiness.
+
+Use condition-based waiting rather than arbitrary fixed pauses.
+
+Do not force interaction with disabled controls.
+
+Do not use JavaScript injection to bypass application restrictions.
+
+Keep the browser visible during development and debugging.
+
+Make headed or headless execution configurable only where approved.
+
+12. Complete the onboarding form
+
+For every authorized onboarding request:
+
+1. Verify authenticated session.
+2. Navigate to the correct Assistant website.
+3. Locate the exact BlackDuck onboarding button.
+4. Click the button.
+5. Handle new tab or navigation.
+6. Verify correct form.
+7. Generate issue title.
+8. Generate complete universal description.
+9. Populate the title.
+10. Populate the description.
+11. Populate repository information.
+12. Populate APM ID information.
+13. Populate remaining mandatory fields.
+14. Resolve administrator information if required.
+15. Verify all populated values.
+16. Verify form validity.
+17. Verify submission control readiness.
+18. Submit exactly once.
+19. Wait for issue creation.
+20. Capture issue number.
+21. Capture issue URL.
+22. Save checkpoint.
+23. Begin label assignment.
+
+Use normal UI interaction for issue creation.
+
+Do not use direct GitHub API calls as a substitute for the requested UI workflow.
+
+If the submission response is uncertain, reconcile whether the issue already exists before retrying.
+
+13. Critical engineering investigation: Label assignment
+
+This is the most important part of the task.
+
+The previous onboarding agent could create issues but failed to assign the required label.
+
+Manual interaction can successfully assign the label under appropriate permissions.
+
+Your objective is to discover the exact legitimate manual UI workflow and reproduce it using WebdriverIO.
+
+Extract the exact required label from the original agent.
+
+Do not approximate the label name.
+
+After creating or opening an authorized test issue, use MCP to inspect the issue page.
+
+Identify:
+
+- Label sidebar or label section.
+- Label edit control.
+- Label menu.
+- Label search field.
+- Label result container.
+- Exact required label.
+- Selection indicator.
+- Save or Apply control if present.
+- Final displayed label state.
+
+Inspect the actual control rather than assuming standard GitHub selectors.
+
+Determine whether the label selector loads asynchronously.
+
+Determine whether the issue must finish rendering before the label control becomes available.
+
+Determine whether the control is disabled because of missing permissions.
+
+Determine whether project-admin information is genuinely required.
+
+Use the same authorized identity as the successful manual workflow.
+
+Do not impersonate another user.
+
+Do not bypass project-admin requirements.
+
+14. Reproduce label assignment using MCP first
+
+Perform the following granular investigation on an authorized test issue:
+
+Step 1: Open the issue URL.
+
+Step 2: Verify issue number.
+
+Step 3: Verify issue title.
+
+Step 4: Inspect current labels.
+
+Step 5: Check whether the required label already exists.
+
+Step 6: Locate the label edit control.
+
+Step 7: Verify visibility.
+
+Step 8: Verify enabled state.
+
+Step 9: Click the control.
+
+Step 10: Verify label menu opens.
+
+Step 11: Locate the search field if present.
+
+Step 12: Enter the exact required label.
+
+Step 13: Wait for matching results.
+
+Step 14: Verify the exact result.
+
+Step 15: Verify selection is permitted.
+
+Step 16: Select the required label.
+
+Step 17: Complete any required save or apply action.
+
+Step 18: Verify the menu or control reflects successful selection.
+
+Step 19: Verify the issue displays the label.
+
+Step 20: Reload the issue.
+
+Step 21: Verify the exact label remains assigned.
+
+If the workflow fails, inspect the browser at the exact failing step.
+
+Do not restart the entire onboarding process.
+
+Do not repeatedly create issues.
+
+Use the existing test issue to investigate label behavior.
+
+15. Investigate project-admin resolution
+
+Study the original agent's instructions concerning project administrators.
+
+Determine whether administrator information comes from:
+
+- Existing CSV metadata.
+- APM metadata.
+- Repository metadata.
+- An approved directory.
+- An authorized lookup mechanism.
+- The Assistant form itself.
+- A dynamic dropdown.
+- Another source defined by the original agent.
+
+Inspect how the successful manual workflow obtains administrator information.
+
+Determine whether the automation failure is caused by:
+
+- Incorrect APM ID.
+- Incorrect repository mapping.
+- Missing metadata.
+- Delayed dropdown loading.
+- Incorrect search text.
+- Missing preceding selection.
+- Wrong browser context.
+- Incorrect user identity.
+- Insufficient authorization.
+
+If administrators fail to appear, investigate the preceding UI conditions.
+
+Do not select arbitrary administrators.
+
+Do not modify permissions.
+
+If an actual role or permission is missing, identify the exact missing prerequisite.
+
+16. Convert successful MCP actions into standalone code
+
+After discovering a working label assignment sequence through MCP, translate it into a dedicated WebdriverIO function.
+
+The function must:
+
+- Accept the existing issue URL.
+- Accept the exact required label.
+- Verify the correct issue.
+- Check existing labels.
+- Return success if the label already exists.
+- Open the correct label selector.
+- Wait for readiness.
+- Search the exact label.
+- Verify the correct result.
+- Select the label.
+- Apply or save if required.
+- Verify the displayed label.
+- Reload the issue.
+- Verify persistence.
+- Return a structured result.
+
+Do not make runtime execution dependent on Copilot interpreting browser screenshots.
+
+Do not call MCP for every issue during normal execution.
+
+The MCP interaction is the discovery mechanism.
+
+The standalone WebdriverIO function is the reusable production automation mechanism.
+
+17. Implement safe retries and checkpointing
+
+Persist issue number and URL immediately after successful creation.
+
+If the label fails, record LABEL_PENDING.
+
+On retry, open the existing issue and retry label assignment only.
+
+Never create another issue merely because the label failed.
+
+If the required label already exists, do not modify it.
+
+Use bounded retries for transient failures.
+
+Classify:
+
+- Network errors.
+- Browser errors.
+- Missing UI elements.
+- Delayed controls.
+- Authentication expiration.
+- Missing administrator data.
+- Missing label.
+- Authorization failure.
+- Unexpected navigation.
+- Submission uncertainty.
+
+Do not repeatedly retry permission failures.
+
+Do not bypass controls.
+
+If the issue exists but the label is pending, retain the issue reference and report the next action.
+
+18. Optimize for execution speed
+
+The final script should execute as quickly as the website, network, and authorization requirements allow.
+
+Target seconds per issue where feasible, bu
+
+
+Act as a senior Playwright automation engineer. Completely study the attached BlackDuck onboarding agent Markdown file and all referenced workspace files. Convert the existing AI-driven agent into fast, deterministic standalone Playwright UI automation using Node.js.
+
+Preserve the original agent and create a separate folder named blackduck-playwright-automation.
+
+Requirements:
+
+1. Extract the exact CSV path, APM-to-repository mappings, onboarding eligibility rules, Assistant URL, issue grouping, title, description template, administrator requirements and mandatory label from the original agent. Do not invent anything.
+
+2. Build an interactive terminal menu:
+   
+   - Read CSV: Select all APM IDs or display available IDs with serial numbers for single/multiple selection.
+   - Manual input: Enter single or multiple APM IDs.
+   - Validate inputs, resolve repositories, remove duplicates and exclude already-onboarded or ineligible repositories.
+
+3. First establish a working headed Playwright browser session using approved dependencies. Do not use Microsoft Playwright MCP.
+
+4. Decompose the original agent into granular browser actions: authenticate → open Charles Schwab Assistant → locate BlackDuck onboarding button in README → click → inspect actual form → populate mandatory fields → generate universal Assistant description using the original template and dynamic repository/APM information → validate → submit → capture issue URL → assign exact label → reload and verify label persistence.
+
+5. Inspect actual DOM elements and use verified locators. Never guess selectors. Handle dynamic dropdowns, new tabs, Markdown editors, asynchronous loading and administrator selection.
+
+6. Investigate why manual label assignment works but automation fails. Compare authenticated identity, permissions, administrator availability, selectors, timing, dropdown behavior and save actions. Reproduce the legitimate manual workflow. Never bypass permissions.
+
+7. If label assignment fails, save the existing issue URL and retry only the label stage. Prevent duplicate issue creation.
+
+8. Optimize execution by reusing one authenticated browser session, parsing CSV once, precomputing descriptions, eliminating unnecessary waits and removing all runtime LLM calls. Target seconds per issue where feasible.
+
+9. Provide dry-run mode, execution preview, confirmation before writes, progress logs, checkpoints and final issue/label status.
+
+10. Independently execute, debug, fix and retest every granular function using approved test environments. Do not merely generate code. Continue bounded debugging until the complete workflow works or a genuine external blocker is established.
+
+Use approved enterprise dependencies, preserve TLS validation and respect SSO/MFA. Do not use direct APIs for issue creation or label assignment.
+
+Provide one customer launch command: npm run onboard.
+
+Do not declare completion until an authorized test issue is created and the exact mandatory label persists after page reload.
+
+Finally report actual test results, issue URL, verified label, execution duration, root cause of previous failures, launch command and remaining blockers.
+
+Start implementation immediately. Prioritize working automation over documentation.
+
+
+
+Act as a senior WebdriverIO and MCP automation engineer. Study the attached BlackDuck onboarding agent Markdown file and all referenced workspace files. Transform the existing slow AI-driven agent into fast, deterministic standalone WebdriverIO UI automation.
+
+Use the configured Schwab-approved MCP server:
+
+- Server: io.github.webdriverio/mcp
+- Package: @wdio/mcp@3.14.0
+- Transport: stdio
+
+Use MCP for browser exploration, UI discovery, debugging and validating interactions. Translate successful MCP interactions into reusable standalone WebdriverIO code. Do not use Microsoft Playwright MCP.
+
+Create a separate folder named blackduck-wdio-automation.
+
+Requirements:
+
+1. Extract the exact CSV, Assistant URL, APM-to-repository mappings, eligibility rules, issue grouping, title, universal description template, administrator requirements and mandatory label from the original agent.
+
+2. Verify MCP functionality through actual browser interaction, not merely server Running status. Separately establish a working standalone WebdriverIO browser session using approved dependencies.
+
+3. Build an interactive terminal menu:
+   
+   - CSV input: Select all APM IDs or display available IDs for single/multiple selection.
+   - Manual input: Enter single or multiple APM IDs.
+   - Validate, deduplicate, resolve repositories and filter already-onboarded or ineligible repositories.
+
+4. Use MCP to discover the actual Assistant UI. Decompose every action: authenticate → navigate to Charles Schwab Assistant → click BlackDuck onboarding button in README → inspect form → populate mandatory fields → generate universal Assistant description using original instructions → validate → submit → capture issue URL → assign exact label → reload → verify label persistence.
+
+5. Discover actual MCP tools and DOM selectors. Handle dynamic dropdowns, Markdown editors, new tabs, administrator selection and asynchronous loading. Never invent selectors or MCP tool names.
+
+6. Give special attention to label assignment. Investigate why manual interaction succeeds but automation fails. Compare permissions, authenticated identity, administrator availability, element readiness, dropdown search and save actions. Establish a working label assignment sequence through MCP, then convert it into standalone WebdriverIO code.
+
+7. If label assignment fails, reopen the existing issue and retry only that stage. Never create duplicate issues. Never bypass permissions or force disabled controls.
+
+8. Optimize execution by reusing one authenticated browser session, parsing CSV once, precomputing descriptions, avoiding unnecessary waits and eliminating runtime LLM/MCP calls. Target seconds per issue where feasible.
+
+9. Implement dry-run mode, execution preview, confirmation before writes, progress reporting, checkpoint recovery and final issue/label verification.
+
+10. Follow this iterative process: discover UI using MCP → implement granular function → execute → observe → diagnose → fix → retest. Do not stop after generating code. Continue bounded debugging until verified success or a genuine external blocker.
+
+Use approved dependencies, authorized test environments and legitimate authentication. Preserve TLS validation. Issue creation and label assignment must happen through UI, not direct APIs.
+
+Provide one customer launch command: npm run onboard.
+
+Completion requires actual authorized issue creation and exact label persistence after page reload.
+
+Finally report actual test results, issue URL, verified label, execution duration, root cause, launch command and remaining blockers.
+
+Start immediately. Focus on implementation and actual execution rather than lengthy documentation.
